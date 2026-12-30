@@ -1,4 +1,5 @@
 import { HeroSection } from "@/components/sections/HeroSection";
+import { TickerSection } from "@/components/sections/TickerSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ExperienceSection } from "@/components/sections/ExperienceSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
@@ -11,6 +12,7 @@ import type { SectionId } from "@/content/sections";
 
 export const registry = {
   hero: HeroSection,
+  ticker: TickerSection,
   about: AboutSection,
   experience: ExperienceSection,
   projects: ProjectsSection,

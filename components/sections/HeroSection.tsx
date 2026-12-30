@@ -2,12 +2,13 @@ import { ArrowDown, ArrowDownRight, Download } from "lucide-react";
 import { hero } from "@/content/hero";
 import { site } from "@/content/site";
 import { contact } from "@/content/contact";
-import { sectionOrder } from "@/content/sections";
+import { numbered, sectionOrder } from "@/content/sections";
 import { TransformationMap } from "./TransformationMap";
 import { MotionToggle } from "@/components/ui/MotionToggle";
 
 export function HeroSection() {
-  const next = sectionOrder[sectionOrder.indexOf("hero") + 1];
+  const after = sectionOrder.indexOf("hero");
+  const next = numbered.find((id) => sectionOrder.indexOf(id) > after);
   const [first, ...rest] = site.name.split(" ");
   return (
     <div className="hero">

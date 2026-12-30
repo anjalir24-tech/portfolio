@@ -1,11 +1,19 @@
 import { SiteNav } from "@/components/nav/SiteNav";
 import { numbered, sectionOrder, sections, type SectionId } from "@/content/sections";
+import { ticker } from "@/content/ticker";
 import { registry } from "@/lib/sections/registry";
 
 function Section({ id }: { id: SectionId }) {
   const Content = registry[id];
   if (id === "footer") return <footer id={id} tabIndex={-1}><Content /></footer>;
   if (id === "hero") return <section id={id} tabIndex={-1}><Content /></section>;
+  if (id === "ticker") {
+    return (
+      <section id={id} tabIndex={-1} aria-label={ticker.label} className="ticker">
+        <Content />
+      </section>
+    );
+  }
   const info = sections[id];
   if (id === "contact") {
     return (

@@ -155,6 +155,43 @@
   .map-caption { font-family: ui-monospace, monospace; font-weight: 500; }
   .map-toggle { background: var(--background); }
 
+  .ticker {
+    overflow: clip;
+    border-block: 1px solid var(--border);
+    background: var(--foreground);
+    color: var(--background);
+  }
+  .ticker-mask {
+    overflow: clip;
+    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  }
+  .ticker-track, .ticker-copy {
+    display: flex;
+    align-items: center;
+    width: max-content;
+  }
+  .ticker-track { animation: ticker 36s linear infinite; }
+  .ticker:hover .ticker-track { animation-play-state: paused; }
+  .ticker-copy {
+    gap: clamp(28px, 4vw, 64px);
+    padding-block: clamp(14px, 1.8vw, 22px);
+    padding-inline: clamp(14px, 2vw, 32px);
+  }
+  .ticker-copy li {
+    display: flex;
+    align-items: center;
+    gap: clamp(28px, 4vw, 64px);
+    font: 450 clamp(26px, 3.4vw, 46px)/1 var(--serif);
+    font-style: italic;
+    letter-spacing: -.04em;
+    white-space: nowrap;
+  }
+  .ticker-copy svg {
+    width: .42em;
+    height: .42em;
+    fill: var(--paper-gold);
+  }
+
   /* The same heading grid applies independently of section order. */
   .block-section, footer { border-top: 1px solid var(--border); }
   .block-section { padding-block: clamp(76px, 7vw, 120px); }
@@ -211,6 +248,9 @@
   from { opacity: .3; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
+@keyframes ticker {
+  to { transform: translateX(-50%); }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .case-dialog[open], .job[open] .job-copy { animation: appear .28s ease-out; }
@@ -218,6 +258,14 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .map-toggle { display: none; }
+  .ticker-track, .ticker-copy {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    max-width: 100%;
+  }
+  .ticker-copy[aria-hidden="true"], .ticker-repeat { display: none; }
+  .ticker-mask { mask-image: none; }
 }
 @media (min-width: 1650px) {
   .map { mask-image: linear-gradient(90deg, black 78%, transparent); }
